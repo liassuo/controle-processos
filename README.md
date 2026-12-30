@@ -4,6 +4,16 @@ Projeto de pesquisa aplicada da disciplina de Controle de Processos, na trilha d
 
 A ferramenta, escrita em Python, analisa a estabilidade de sistemas lineares invariantes no tempo pelo **critério de Nyquist** e compara os resultados, as limitações e o custo computacional com os métodos de **Routh-Hurwitz**, **Lugar das Raízes** e **Diagrama de Bode**. Os algoritmos foram implementados do zero, usando o NumPy apenas para vetores, aritmética complexa e autovalores. As bibliotecas `python-control` e `scipy` entram **somente** na validação cruzada.
 
+## Resultados
+
+![Diagramas de Nyquist dos quatro sistemas analisados](results/figuras/nyquist_sistemas.png)
+
+- Nos quatro sistemas de teste, os métodos concordaram na fronteira de estabilidade até a nona casa decimal.
+- No sistema com atraso de rede, o Nyquist deu o atraso crítico exato (1,122 s). A aproximação de Padé de 1ª ordem errou esse valor em 27,2%.
+- Na simulação com dois Arduinos no Tinkercad, o limite de estabilidade medido ficou a menos de uma amostra do previsto.
+
+O artigo completo está em [`report/artigo.pdf`](report/artigo.pdf).
+
 ## Estrutura
 
 | Pasta | Conteúdo |
@@ -55,3 +65,7 @@ Os sistemas estão definidos em `src/estabilidade/sistemas.py`.
 ## Simulação HIL (Tinkercad)
 
 Veja [`hil/README.md`](hil/README.md). Os resultados no Tinkercad são registrados pelo grupo em `results/tinkercad/`.
+
+## Autores
+
+Davi Valério de Oliveira, Luiz Iassuo e Samuel André Lopes Furtado.
